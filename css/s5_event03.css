@@ -1,0 +1,639 @@
+/* 색은 christmas_village.mp4 장면에서 가져왔습니다. */
+:root {
+    --night: #14143a;
+    --night-soft: #4a4e78;
+    --ground: #a0aad6;
+    --snow: #f3f5ff;
+    --snow-shade: #c3c9ee;
+    --spruce: #234b45;
+    --brick: #842c31;
+    --blue: #34507a;
+    --violet: #454a86;
+    --light: #fbe27a;
+    --gutter: clamp(20px, 5vw, 80px);
+    --header: 68px;
+    --caption: 190px;
+    --display: "Hahmlet", "Batang", serif;
+    --body: "Gothic A1", "Malgun Gothic", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--snow);
+    color: var(--night);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--brick);
+    outline-offset: 3px;
+}
+
+/* 스크롤 영상 */
+.stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #02070f;
+}
+
+.stage-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+}
+
+.stage-skip {
+    position: absolute;
+    top: 24px;
+    right: var(--gutter);
+    padding: 8px 4px;
+    color: var(--snow);
+    text-underline-offset: 5px;
+}
+
+.stage-skip:focus-visible {
+    outline-color: var(--light);
+}
+
+.stage-hint {
+    position: absolute;
+    bottom: 3.5vh;
+    padding: 0 20px;
+    color: var(--night);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 머리글 */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px 40px;
+    height: var(--header);
+    padding: 0 var(--gutter);
+    background-color: var(--night);
+    color: var(--snow);
+}
+
+.brand {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-link {
+    padding: 4px 0;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--light);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
+.cart {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 매장 전체를 얼마나 봤는지 보여 주는 선 */
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--light);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.site-header :focus-visible {
+    outline-color: var(--light);
+}
+
+/* 마을: 골목을 옆으로 걸으며 집마다 들르는 가로 스크롤 영역입니다.
+   --caption 은 눈밭(이름, 가격이 놓이는 곳), --sky 는 그 위 하늘의 높이입니다. */
+.village {
+    --sky: max(340px, calc(100vh - var(--header) - var(--caption)));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(var(--sky) + var(--caption));
+    overflow: hidden;
+    background: linear-gradient(var(--ground), var(--snow-shade) var(--sky), var(--snow) var(--sky));
+    scroll-margin-top: var(--header);
+}
+
+.village-hills {
+    position: absolute;
+    bottom: var(--caption);
+    left: 0;
+    width: 150%;
+    height: calc(var(--sky) * 0.4);
+    fill: #8d97cc;
+    opacity: 0.45;
+}
+
+/* 집 바로 가기 */
+.street-menu {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 24px);
+    width: 100%;
+    padding: 0 12px;
+}
+
+.street-btn {
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    font-size: clamp(14px, 1.3vw, 17px);
+    white-space: nowrap;
+    text-decoration: underline transparent 3px;
+    text-underline-offset: 8px;
+}
+
+.street-btn:hover {
+    text-decoration-color: var(--snow);
+}
+
+.street-btn[aria-current="true"] {
+    font-weight: 600;
+    text-decoration-color: var(--brick);
+}
+
+/* GSAP이 화면을 고정하지 않을 때는 손으로 옆으로 밀어 볼 수 있습니다. */
+.street-scroller {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.village.is-pinned .street-scroller {
+    overflow: clip;
+}
+
+.street {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 96px;
+    width: max-content;
+    padding: 0 var(--gutter);
+}
+
+.village-intro {
+    display: flex;
+    flex: 0 0 64vw;
+    flex-direction: column;
+    justify-content: center;
+    height: var(--sky);
+    padding-top: 40px;
+}
+
+.village-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 6vw, 92px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.village-desc {
+    max-width: 25em;
+    margin-top: 20px;
+}
+
+.stop {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 40px;
+}
+
+/* 집과 상품 모두 그림은 하늘 쪽 바닥선에 서고, 글은 눈밭에 놓입니다. */
+.house,
+.product {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(var(--sky) + var(--caption));
+}
+
+.house-art {
+    display: block;
+    flex: 0 0 auto;
+    width: min(calc(var(--sky) * 0.66), 78vw);
+}
+
+.house-name {
+    flex: 0 0 var(--caption);
+    margin: 0;
+    padding-top: 18px;
+    font-family: var(--display);
+    font-size: clamp(26px, 2.6vw, 38px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.house-snow {
+    fill: #ffffff;
+}
+
+.house-chimney,
+.house-door {
+    fill: var(--brick);
+}
+
+.house-tree .house-wall {
+    fill: var(--spruce);
+}
+
+.house-light .house-wall {
+    fill: var(--brick);
+}
+
+.house-light .house-door,
+.house-light .house-chimney {
+    fill: #54181c;
+}
+
+.house-table .house-wall {
+    fill: var(--blue);
+}
+
+.house-wool .house-wall {
+    fill: var(--violet);
+}
+
+/* 기본은 불이 켜진 상태이고, GSAP이 꺼 두었다가 집 앞에서 켭니다. */
+.window {
+    fill: var(--light);
+    stroke: var(--light);
+    stroke-opacity: 0.35;
+    stroke-width: 8;
+}
+
+.window-bar {
+    fill: none;
+    stroke: rgba(20, 20, 58, 0.4);
+    stroke-width: 3;
+}
+
+/* 상품 */
+.product-main {
+    width: min(calc(var(--sky) * 0.64), 74vw);
+}
+
+.product-side {
+    width: max(216px, calc(var(--sky) * 0.42));
+}
+
+.product-image {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* 대표 상품은 박공지붕 집 모양 창으로 보여 줍니다. */
+.product-main .product-image {
+    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
+}
+
+.product-info {
+    display: flex;
+    flex: 0 0 var(--caption);
+    flex-direction: column;
+    padding: 16px 0 20px;
+}
+
+.product-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.product-main .product-name {
+    font-size: 25px;
+}
+
+.product-desc {
+    margin-top: 4px;
+    color: var(--night-soft);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.product-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.product-price,
+.gift-price {
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.add-btn {
+    min-width: 96px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--brick);
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background-color: #6a2025;
+}
+
+.add-btn.is-added {
+    background-color: var(--spruce);
+}
+
+/* 선물 상자 */
+.section-title {
+    font-family: var(--display);
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.section-desc {
+    max-width: 34em;
+    margin-top: 18px;
+}
+
+.gift-section {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 6vw, 80px);
+    padding: clamp(72px, 9vw, 128px) var(--gutter);
+    background-color: var(--spruce);
+    color: var(--snow);
+    scroll-margin-top: var(--header);
+}
+
+.gift-list {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* 상자 그림의 크기 차이가 곧 구성의 크기 차이입니다. */
+.gift {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.gift-image {
+    display: block;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.gift-small {
+    flex: 0 1 220px;
+}
+
+.gift-medium {
+    flex: 0 1 300px;
+}
+
+.gift-large {
+    flex: 0 1 390px;
+}
+
+.gift-name {
+    font-family: var(--display);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.gift-desc {
+    margin-top: 4px;
+}
+
+.gift-price {
+    margin: 12px 0 14px;
+}
+
+.add-btn-light,
+.add-btn-light.is-added {
+    background-color: var(--light);
+    color: var(--night);
+}
+
+.add-btn-light:hover {
+    background-color: #ffffff;
+}
+
+.gift-section :focus-visible {
+    outline-color: var(--light);
+}
+
+/* 매장 안내 */
+.visit {
+    display: flex;
+    justify-content: space-between;
+    gap: 48px 80px;
+    padding: clamp(80px, 10vw, 140px) var(--gutter);
+    scroll-margin-top: var(--header);
+}
+
+.visit-story {
+    flex: 1 1 50%;
+}
+
+.visit-info {
+    display: flex;
+    flex: 1 1 40%;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 10px;
+}
+
+.visit-row {
+    display: flex;
+    gap: 24px;
+}
+
+.visit-row dt {
+    flex: 0 0 6em;
+    font-weight: 600;
+}
+
+/* 바닥글 */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 40px;
+    padding: 36px var(--gutter);
+    background-color: var(--night);
+    color: var(--snow);
+}
+
+@media (max-width: 860px) {
+    :root {
+        --header: 104px;
+        --caption: 220px;
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 4px 20px;
+    }
+
+    .site-nav {
+        order: 1;
+        flex-basis: 100%;
+        gap: 22px;
+    }
+
+    .cart {
+        font-size: 15px;
+    }
+
+    .street {
+        gap: 40px;
+    }
+
+    .stop {
+        gap: 24px;
+    }
+
+    .village-intro {
+        flex-basis: 78vw;
+    }
+
+    .gift-section,
+    .visit {
+        scroll-margin-top: var(--header);
+    }
+
+    .visit {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visit-story,
+    .visit-info {
+        flex: 0 0 auto;
+    }
+
+    .gift-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 56px;
+    }
+
+    .gift {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
+
+    .gift-small .gift-image {
+        width: 150px;
+    }
+
+    .gift-medium .gift-image {
+        width: 210px;
+    }
+
+    .gift-large .gift-image {
+        width: 280px;
+    }
+}
+
+/* 세로 화면: 영상 글자가 잘리지 않도록 전체를 보여 주고 위는 하늘, 아래는 눈으로 잇습니다. */
+@media (max-aspect-ratio: 1 / 1) {
+    .stage {
+        background: linear-gradient(#02070f 50%, #848dc3 50%);
+    }
+
+    .stage-video {
+        object-fit: contain;
+        object-position: 50% 50%;
+    }
+
+    .stage-hint {
+        bottom: 18vh;
+    }
+}

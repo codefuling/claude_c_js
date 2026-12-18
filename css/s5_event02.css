@@ -1,0 +1,425 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background-color: #ffffff;
+    font-family: "Helvetica Neue", "Malgun Gothic", sans-serif;
+    color: #1d1d1f;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+/* 스크롤 영상 구간 */
+.stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.stage-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.progress-text {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    padding: 6px 10px;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+/* 전역 내비게이션 */
+.global-nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid #d2d2d7;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    height: 100%;
+    font-size: 12px;
+}
+
+.nav-item {
+    color: #1d1d1f;
+}
+
+.nav-logo {
+    font-size: 16px;
+}
+
+/* 풀페이지 섹션: 섹션 하나가 화면 전체 높이를 차지하고, 기존 레이아웃(텍스트 위, 이미지 아래)을 유지합니다. */
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 100vh;
+    padding: 96px 24px;
+    text-align: center;
+}
+
+.hero-gift,
+.hero-iphone {
+    background-color: #f5f5f7;
+}
+
+.hero-airpods {
+    background-color: #fbfbfd;
+}
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.hero-desc {
+    font-size: 24px;
+    color: #424245;
+}
+
+.section-title {
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    font-size: 17px;
+    border-radius: 980px;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #0071e3;
+    color: #ffffff;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #0071e3;
+    border-color: #0071e3;
+}
+
+.btn-outline-dark {
+    color: #2997ff;
+    border-color: #2997ff;
+}
+
+/* 배너 이미지: 히어로와 타일의 배경으로 전체를 덮고, 글자는 배너 위에 올라갑니다. */
+.hero,
+.tile {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .product-visual,
+.tile .product-visual {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 60%;
+}
+
+/* 글자는 배너의 빈 영역(상단)에 올리고, 제품이 있는 중앙·하단은 비워 둡니다. */
+.hero,
+.tile {
+    justify-content: flex-start;
+    padding-top: 12vh;
+}
+
+/* 홀리데이 배너는 로고가 상단에 있으므로, 글자를 하단 빈 영역에 올립니다. */
+.hero-gift {
+    justify-content: flex-end;
+    padding-top: 24px;
+    padding-bottom: 12vh;
+}
+
+.hero > *:not(.product-visual),
+.tile > *:not(.product-visual) {
+    position: relative;
+    z-index: 1;
+}
+
+/* 제품 타일: 2열 레이아웃을 유지하고, 각 타일이 화면 높이를 차지합니다. */
+.tile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 50%;
+    gap: 8px;
+    min-height: 100vh;
+    padding: 96px 24px;
+    text-align: center;
+}
+
+.tile-light {
+    background-color: #f5f5f7;
+}
+
+.tile-dark {
+    background-color: #000000;
+    color: #f5f5f7;
+}
+
+.tile-title {
+    font-size: 56px;
+    font-weight: 600;
+}
+
+.tile-desc {
+    font-size: 22px;
+    color: #424245;
+}
+
+.tile-dark .tile-desc {
+    color: #a1a1a6;
+}
+
+/* 배너 비율 맞춤
+   --u 는 apple.com 원본의 1px에 해당하는 길이입니다.
+   배너, 글자, 버튼, 여백을 모두 --u 로 계산해 원본과 같은 비율로 함께 커지고 작아집니다. */
+.hero {
+    --u: min(100vh / 692, 100vw / 660);
+    justify-content: flex-start;
+    gap: 0;
+    height: calc(692 * var(--u));
+    min-height: 0;
+    margin-bottom: 12px;
+    padding: calc(56 * var(--u)) 0 0;
+}
+
+/* 선물 배너는 로고가 위에 있어 글자가 아래쪽에 놓입니다. */
+.hero-gift {
+    padding-top: calc(410 * var(--u));
+}
+
+.hero .hero-title {
+    font-size: calc(56 * var(--u));
+    line-height: calc(60 * var(--u));
+}
+
+.hero .hero-desc {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(28 * var(--u));
+    line-height: calc(32 * var(--u));
+    color: #1d1d1f;
+}
+
+.hero .btn-group {
+    gap: calc(16 * var(--u));
+    margin-top: calc(17 * var(--u));
+}
+
+.hero .btn {
+    padding: calc(11 * var(--u)) calc(21 * var(--u));
+    font-size: calc(17 * var(--u));
+    line-height: calc(20 * var(--u));
+}
+
+.tile-grid {
+    gap: 12px;
+    padding: 0 12px 12px;
+}
+
+.tile {
+    --u: min(100vh / 580, 50vw / 460);
+    justify-content: flex-start;
+    flex: 1 1 calc(50% - 6px);
+    gap: 0;
+    height: calc(580 * var(--u));
+    min-height: 0;
+    padding: calc(53 * var(--u)) 0 0;
+}
+
+.tile .tile-title {
+    font-size: calc(40 * var(--u));
+    line-height: calc(44 * var(--u));
+}
+
+.tile .tile-desc {
+    max-width: calc(330 * var(--u));
+    margin-top: calc(3 * var(--u));
+    font-size: calc(21 * var(--u));
+    line-height: calc(25 * var(--u));
+    color: inherit;
+}
+
+.tile .btn-group {
+    gap: calc(14 * var(--u));
+    margin-top: calc(12 * var(--u));
+}
+
+.tile .btn {
+    padding: calc(8 * var(--u)) calc(15 * var(--u));
+    font-size: calc(14 * var(--u));
+    line-height: calc(18 * var(--u));
+}
+
+/* 워치 배너는 제품이 가운데에 있어 설명과 버튼이 아래쪽에 놓입니다. */
+.tile-watch {
+    padding-bottom: calc(60 * var(--u));
+}
+
+.tile-watch .tile-desc {
+    margin-top: auto;
+}
+
+/* 좁은 화면에서는 타일을 한 줄에 하나씩 배치합니다. */
+@media (max-width: 734px) {
+    .tile {
+        --u: min(100vh / 580, 100vw / 460);
+        flex-basis: 100%;
+    }
+}
+
+/* 엔터테인먼트 카드 */
+.entertainment {
+    background-color: #f5f5f7;
+}
+
+.card-track {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 24px 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 0 0 40vw;
+    height: 60vh;
+    padding: 32px;
+    border-radius: 24px;
+    color: #ffffff;
+    text-align: left;
+}
+
+.card-tv {
+    background: linear-gradient(160deg, #3b3b3d 0%, #111111 100%);
+}
+
+.card-fitness {
+    background: linear-gradient(160deg, #ff6a88 0%, #7a2c59 100%);
+}
+
+.card-music {
+    background: linear-gradient(160deg, #6fa8dc 0%, #1c3d66 100%);
+}
+
+.card-arcade {
+    background: linear-gradient(160deg, #f9c74f 0%, #f3722c 100%);
+}
+
+.card-label {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.card-desc {
+    margin-top: 6px;
+    font-size: 18px;
+}
+
+/* 푸터 */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 24px 32px;
+    background-color: #f5f5f7;
+    font-size: 12px;
+    color: #6e6e73;
+}
+
+.legal-text {
+    line-height: 1.6;
+}
+
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #d2d2d7;
+}
+
+.footer-col {
+    flex: 1 1 160px;
+}
+
+.footer-title {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.footer-list li {
+    margin-bottom: 6px;
+}
+
+.copyright {
+    padding-top: 16px;
+    border-top: 1px solid #d2d2d7;
+}

@@ -1,0 +1,581 @@
+/* 노엘마켓 모바일 메인
+   색상: 메인 #2F54EB / 진한 남색 #13205C / 포인트 레드 #D6283A
+   글자: #191C24(기본) #3A4152 #5B6170(보조) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #E9ECF3;
+    font-family: "Noto Sans KR", sans-serif;
+    color: #191C24;
+    word-break: keep-all;
+}
+
+a {
+    color: #2F54EB;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* 페이지: 모바일 폭으로 가운데 정렬 */
+.page {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+}
+
+/* ---------- 헤더 ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 12px 0 16px;
+    border-bottom: 1px solid #EEF0F5;
+    background-color: #FFFFFF;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #191C24;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #2F54EB;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.header-util {
+    display: flex;
+    align-items: center;
+}
+
+.icon-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: #191C24;
+}
+
+.cart-count {
+    position: absolute;
+    top: 8px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: #D6283A;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ---------- 내비게이션 ---------- */
+.gnb {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 46px;
+    padding: 0 16px;
+    border-bottom: 1px solid #EEF0F5;
+    font-size: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.gnb-label {
+    font-weight: 700;
+}
+
+.gnb-link {
+    color: #5B6170;
+}
+
+.gnb-link.is-active {
+    font-weight: 700;
+    color: #2F54EB;
+}
+
+/* ---------- 공통 섹션 제목 ---------- */
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ---------- 메인 배너 ---------- */
+.hero-wrap {
+    display: flex;
+    padding: 16px;
+}
+
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    height: 210px;
+    padding: 24px 22px;
+    border-radius: 16px;
+    background-color: #EAF0FF;
+    overflow: hidden;
+}
+
+.hero-badge {
+    align-self: flex-start;
+    padding: 3px 8px;
+    border: 1px solid #C9D6FF;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #2F54EB;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3A4152;
+}
+
+.hero-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F54EB;
+    letter-spacing: -0.8px;
+}
+
+.hero-note {
+    margin-top: auto;
+    padding-right: 64px;
+    font-size: 13px;
+    color: #5B6170;
+}
+
+.hero-tree {
+    position: absolute;
+    right: -6px;
+    top: 34px;
+    opacity: 0.9;
+}
+
+.hero-page {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: #3A4152;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ---------- 쇼핑 소식 ---------- */
+.news {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 16px 24px;
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: #C4C8D2;
+}
+
+.dot.is-active {
+    width: 14px;
+    background-color: #191C24;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid #E3E6EE;
+    border-radius: 12px;
+}
+
+.news-card-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.news-card-desc {
+    font-size: 13px;
+    color: #5B6170;
+}
+
+.news-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background-color: #F4F6FB;
+    color: #191C24;
+    font-size: 14px;
+}
+
+/* ---------- 쿠폰 배너 ---------- */
+.coupon-wrap {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 28px;
+}
+
+.coupon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 20px;
+    border-radius: 14px;
+    background-color: #2F54EB;
+    color: #FFFFFF;
+}
+
+.coupon-sub {
+    font-size: 12px;
+    color: #D6E0FF;
+}
+
+.coupon-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.coupon-plus {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #2F54EB;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ---------- 카테고리 (4개씩 줄바꿈) ---------- */
+.category {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 16px 28px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 8px;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 calc((100% - 24px) / 4);
+    font-size: 12px;
+    color: #191C24;
+}
+
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background-color: #F4F6FB;
+}
+
+/* ---------- 오늘의 특가 ---------- */
+.deal {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 0 32px;
+}
+
+.deal-head {
+    align-items: baseline;
+    padding: 0 16px;
+}
+
+.more-link {
+    font-size: 13px;
+    color: #5B6170;
+}
+
+.deal-list {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+}
+
+.deal-list::-webkit-scrollbar {
+    display: none;
+}
+
+.deal-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 0 0 150px;
+    color: #191C24;
+    scroll-snap-align: start;
+}
+
+.deal-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    background-color: #EAF0FF;
+    color: #5B6170;
+    font-size: 12px;
+}
+
+.deal-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #D6283A;
+}
+
+.deal-name {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.deal-price {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* ---------- 브랜드 스토리 ---------- */
+.story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 24px;
+    background-color: #13205C;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.story-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #AFC0F5;
+}
+
+.story-lead {
+    font-size: 13px;
+    color: #D6E0FF;
+}
+
+.story-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.story-title-accent {
+    color: #7FA0FF;
+}
+
+.story-desc {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #D6E0FF;
+}
+
+.story-tabs {
+    display: flex;
+    align-self: stretch;
+    margin-top: 18px;
+    border-top: 1px solid #34437F;
+}
+
+.story-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    color: #FFFFFF;
+}
+
+.story-tab.is-active {
+    background-color: #2F54EB;
+}
+
+.story-tab-num {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.story-tab-label {
+    font-size: 12px;
+    color: #D6E0FF;
+}
+
+.story-tab.is-active .story-tab-label {
+    color: #FFFFFF;
+}
+
+.story-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    height: 48px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background-color: #2F54EB;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ---------- 공지사항 ---------- */
+.notice {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 16px 28px;
+}
+
+.notice-head {
+    align-items: baseline;
+}
+
+.notice-more {
+    font-size: 18px;
+    color: #5B6170;
+}
+
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0 0 0 16px;
+    font-size: 13px;
+    color: #3A4152;
+}
+
+/* ---------- 푸터 ---------- */
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding: 28px 20px 36px;
+    background-color: #F4F6FB;
+    font-size: 12px;
+    color: #5B6170;
+}
+
+.footer-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #191C24;
+}
+
+.footer-tel {
+    font-size: 14px;
+    color: #191C24;
+}
+
+.footer-links {
+    display: flex;
+    gap: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #E3E6EE;
+    color: #3A4152;
+}
+
+.footer-privacy {
+    font-weight: 700;
+}
+
+.footer-info {
+    line-height: 1.6;
+}

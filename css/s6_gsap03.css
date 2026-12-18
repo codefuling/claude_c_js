@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #0e100f;
+    color: #bbbaa6;
+    font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/* 화면에 고정되는 영역: 커진 이미지가 넘치는 부분을 잘라 냅니다. */
+.gallery-wrap {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 시작 배치: 세로줄 3개
+   원본의 grid(3열 × 4행)를 flex로 옮겼습니다. 한 칸 높이는 --row, 두 칸 높이는 --row 두 개와 간격입니다. */
+.gallery {
+    --column: 32.5vw;
+    --row: 23vh;
+    --gap: 1vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+    width: 100%;
+    height: 100%;
+}
+
+/* 마지막 배치: 가운데 이미지가 화면을 가득 채우는 크기 */
+.gallery.is-final {
+    --column: 100vw;
+    --row: 49.5vh;
+}
+
+.gallery-column {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--gap);
+    width: var(--column);
+}
+
+/* 칸(cell)은 자리를 지키고, 그 안의 이미지(item)만 커집니다.
+   그래서 하나가 커져도 옆 이미지가 밀려나지 않습니다. */
+.gallery-cell {
+    flex: none;
+    height: var(--row);
+}
+
+.gallery-cell-tall {
+    height: calc(var(--row) * 2 + var(--gap));
+}
+
+.gallery-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 96px 24px 160px;
+}
+
+.section h2 {
+    margin: 0 0 24px;
+    color: #fffce1;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.3;
+}
+
+.section p {
+    margin: 0 0 16px;
+    font-size: 19px;
+}

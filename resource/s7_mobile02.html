@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노엘마켓 크리스마스 용품</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="css/s7_mobile02.css">
+</head>
+<body>
+    <div class="page">
+
+        <!-- 상단 헤더 -->
+        <header class="header">
+            <div class="header-side">
+                <a href="s7_mobile01.html" class="icon-btn" aria-label="뒤로 가기">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+                </a>
+            </div>
+            <h1 class="header-title">크리스마스 용품</h1>
+            <div class="header-side header-side-end">
+                <a href="s7_mobile01.html" class="icon-btn" aria-label="홈">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-5h4v5"></path></svg>
+                </a>
+                <button type="button" class="icon-btn" aria-label="장바구니">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 카테고리 선택 · 검색 -->
+        <section class="filter">
+            <label class="select-box">
+                <span class="sr-only">카테고리 선택</span>
+                <select class="select">
+                    <option>2026 크리스마스 컬렉션 전체</option>
+                    <option>트리</option>
+                    <option>오너먼트</option>
+                </select>
+                <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6170" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </label>
+            <label class="search-box">
+                <span class="sr-only">상품 검색</span>
+                <input type="search" class="search-input" placeholder="찾으시는 용품을 검색하세요">
+                <button type="button" class="search-btn" aria-label="검색">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F54EB" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                </button>
+            </label>
+        </section>
+
+        <!-- 컬렉션 안내 -->
+        <section class="collection-wrap">
+            <div class="collection">
+                <div class="collection-head">
+                    <span class="collection-sub">올해 홈파티를 위한 한 번의 준비</span>
+                    <h2 class="collection-title">2026 크리스마스 컬렉션</h2>
+                </div>
+                <dl class="collection-info">
+                    <div class="info-row">
+                        <dt>· 도착 보장</dt>
+                        <dd>12. 22(월) 오전 11시 주문까지</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>· 선물 포장</dt>
+                        <dd>전 상품 무료 (주문 시 선택)</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>· 교환</dt>
+                        <dd>수령 후 7일 이내 · 조명 초기 불량 무상</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 개별 용품 / 기프트 세트 탭 -->
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" role="tab" aria-selected="true">개별 용품</button>
+            <button type="button" class="tab" role="tab" aria-selected="false">기프트 세트</button>
+        </div>
+
+        <!-- 분류 칩 -->
+        <div class="chips">
+            <button type="button" class="chip is-active">전체</button>
+            <button type="button" class="chip">트리</button>
+            <button type="button" class="chip">오너먼트</button>
+            <button type="button" class="chip">조명</button>
+            <button type="button" class="chip">리스</button>
+            <button type="button" class="chip">선물포장</button>
+        </div>
+
+        <!-- 상품 수 · 정렬 -->
+        <div class="list-bar">
+            <span>총 <b class="list-count">[수량]</b>개 상품</span>
+            <label>
+                <span class="sr-only">정렬</span>
+                <select class="sort">
+                    <option>인기순</option>
+                    <option>신상품순</option>
+                    <option>낮은 가격순</option>
+                </select>
+            </label>
+        </div>
+
+        <!-- 상품 목록 -->
+        <section class="products">
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-blue">BEST</span>
+                    <span class="badge badge-red">당일출고</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">프리미엄 노르딕 트리 150cm</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn is-liked" aria-label="찜하기" aria-pressed="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-blue">NEW</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">글라스 볼 오너먼트 12종 세트</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-red">당일출고</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">웜화이트 LED 와이어 전구 10m</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-blue">BEST</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">유칼립투스 도어 리스 40cm</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-blue">NEW</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">시나몬 향 캔들 기프트 박스</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-gray">품절임박</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">원목 오너먼트 수납 박스</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-red">당일출고</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">크래프트 선물 포장 키트</a>
+                <span class="product-price">00,000원</span>
+            </article>
+
+            <article class="product">
+                <div class="product-thumb">상품 사진</div>
+                <button type="button" class="like-btn" aria-label="찜하기" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+                </button>
+                <div class="badges">
+                    <span class="badge badge-blue">BEST</span>
+                </div>
+                <a href="s7_mobile02.html" class="product-name">손글씨 크리스마스 카드 10매</a>
+                <span class="product-price">00,000원</span>
+            </article>
+        </section>
+
+        <div class="more-wrap">
+            <button type="button" class="more-btn">상품 더보기 +</button>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <span class="footer-title">노엘마켓 고객센터 [고객센터 번호]</span>
+            <span>평일 [운영 시간] · 주말 · 공휴일 휴무</span>
+        </footer>
+    </div>
+</body>
+<script src="js/s7_mobile02.js"></script>
+</html>

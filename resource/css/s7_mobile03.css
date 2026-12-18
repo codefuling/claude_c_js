@@ -1,0 +1,276 @@
+/* 노엘마켓 모바일 로그인
+   색상: 메인 #2F54EB / 포인트 레드 #D6283A
+   글자: #191C24(기본) #3A4152 #5B6170(보조) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #E9ECF3;
+    font-family: "Noto Sans KR", sans-serif;
+    color: #191C24;
+    word-break: keep-all;
+}
+
+a {
+    color: #3A4152;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #2F54EB;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 페이지: 모바일 폭으로 가운데 정렬 */
+.page {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+}
+
+/* ---------- 헤더 (양옆 48px, 가운데 제목) ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 4px;
+    border-bottom: 1px solid #EEF0F5;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    height: 44px;
+    color: #191C24;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.header-blank {
+    flex: 0 0 48px;
+}
+
+/* ---------- 본문 ---------- */
+.main {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 20px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    color: #191C24;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #2F54EB;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.title {
+    margin: 18px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+}
+
+.title-accent {
+    color: #2F54EB;
+}
+
+/* ---------- 로그인 폼 ---------- */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3A4152;
+}
+
+.input {
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid #E3E6EE;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #191C24;
+    font-size: 15px;
+    outline: none;
+}
+
+/* 디자인에서 입력 중인 칸은 파란 테두리 */
+.input:focus {
+    border: 1.5px solid #2F54EB;
+}
+
+.input.is-error {
+    border: 1.5px solid #D6283A;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #3A4152;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #2F54EB;
+}
+
+.form-message {
+    margin: 0;
+    font-size: 13px;
+    color: #D6283A;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.login-btn {
+    height: 52px;
+    border: 0;
+    border-radius: 10px;
+    background-color: #2F54EB;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ---------- 아이디 · 비밀번호 찾기 ---------- */
+.find {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.find-bar {
+    width: 1px;
+    height: 12px;
+    background-color: #C4C8D2;
+}
+
+.find-join {
+    color: #2F54EB;
+    font-weight: 700;
+}
+
+/* ---------- SNS 로그인 ---------- */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #5B6170;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: #E3E6EE;
+}
+
+.sns {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.sns-btn {
+    flex: 1;
+    height: 46px;
+    border: 1px solid #E3E6EE;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #191C24;
+    font-size: 13px;
+}
+
+/* ---------- 하단 회원 혜택 ---------- */
+.benefit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto 20px 28px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background-color: #EAF0FF;
+    color: #191C24;
+}
+
+.benefit-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.benefit-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2F54EB;
+}
+
+.benefit-title {
+    font-size: 14px;
+    font-weight: 700;
+}

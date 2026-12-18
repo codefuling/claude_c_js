@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSAP 기본 예시</title>
+    <link rel="stylesheet" href="css/s6_gsap01.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>GSAP 기본 예시</h1>
+        <p>버튼을 눌러 움직임을 다시 보고, js/s6_gsap01.js에서 같은 번호의 코드를 고쳐 보세요.</p>
+    </header>
+
+    <main class="demo-list">
+        <section class="demo">
+            <div class="demo-text">
+                <h2>1. gsap.to()</h2>
+                <p>지금 상태에서 지정한 상태로 움직입니다.</p>
+                <button class="btn btn-to" type="button">다시 보기</button>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-to"></div>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="demo-text">
+                <h2>2. gsap.from()</h2>
+                <p>지정한 상태에서 시작해 원래 상태로 돌아옵니다.</p>
+                <button class="btn btn-from" type="button">다시 보기</button>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-from"></div>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="demo-text">
+                <h2>3. gsap.fromTo()</h2>
+                <p>시작 상태와 끝 상태를 모두 지정합니다.</p>
+                <button class="btn btn-from-to" type="button">다시 보기</button>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-from-to"></div>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="demo-text">
+                <h2>4. stagger</h2>
+                <p>여러 요소를 조금씩 시간 차를 두고 움직입니다.</p>
+                <button class="btn btn-stagger" type="button">다시 보기</button>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-stagger"></div>
+                <div class="box box-stagger"></div>
+                <div class="box box-stagger"></div>
+                <div class="box box-stagger"></div>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="demo-text">
+                <h2>5. ease</h2>
+                <p>같은 거리와 시간이라도 속도 변화에 따라 느낌이 달라집니다.</p>
+                <button class="btn btn-ease" type="button">다시 보기</button>
+            </div>
+            <div class="demo-stage demo-stage-column">
+                <div class="ease-row">
+                    <span class="ease-name">none</span>
+                    <div class="ball" data-ease="none"></div>
+                </div>
+                <div class="ease-row">
+                    <span class="ease-name">power2.out</span>
+                    <div class="ball" data-ease="power2.out"></div>
+                </div>
+                <div class="ease-row">
+                    <span class="ease-name">back.out</span>
+                    <div class="ball" data-ease="back.out(1.7)"></div>
+                </div>
+                <div class="ease-row">
+                    <span class="ease-name">bounce.out</span>
+                    <div class="ball" data-ease="bounce.out"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo">
+            <div class="demo-text">
+                <h2>6. gsap.timeline()</h2>
+                <p>여러 움직임을 순서대로 이어 붙이고 한꺼번에 조작합니다.</p>
+                <div class="btn-group">
+                    <button class="btn btn-play" type="button">재생</button>
+                    <button class="btn btn-pause" type="button">일시정지</button>
+                    <button class="btn btn-reverse" type="button">거꾸로</button>
+                    <button class="btn btn-restart" type="button">처음부터</button>
+                </div>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-timeline"></div>
+            </div>
+        </section>
+
+        <section class="demo demo-scroll">
+            <div class="demo-text">
+                <h2>7. ScrollTrigger</h2>
+                <p>스크롤한 만큼 움직입니다. 위로 올리면 되돌아갑니다.</p>
+            </div>
+            <div class="demo-stage">
+                <div class="box box-scroll"></div>
+            </div>
+        </section>
+    </main>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="js/s6_gsap01.js"></script>
+</html>

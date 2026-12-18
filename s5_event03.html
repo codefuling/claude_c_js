@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>눈마을 상점 | 크리스마스 편집샵</title>
+    <meta name="description" content="트리 장식, 초와 조명, 겨울 식탁, 담요와 양말을 고른 크리스마스 편집샵입니다.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600&amp;family=Hahmlet:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="css/s5_event03.css">
+</head>
+<body>
+    <section class="stage" aria-label="눈마을에 불이 켜지는 영상">
+        <video
+            class="stage-video"
+            src="assets/s5_event03/christmas_village.mp4"
+            muted
+            playsinline
+            preload="auto"
+        ></video>
+        <a class="stage-skip" href="#shop">바로 매장으로</a>
+        <p class="stage-hint">스크롤해서 마을에 불을 켜 주세요</p>
+    </section>
+
+    <div class="site" id="shop">
+        <header class="site-header">
+            <a class="brand" href="#shop">눈마을 상점</a>
+            <nav class="site-nav" aria-label="주 메뉴">
+                <a class="nav-link" href="#village">집 둘러보기</a>
+                <a class="nav-link" href="#gift">선물 상자</a>
+                <a class="nav-link" href="#visit">매장 안내</a>
+            </nav>
+            <p class="cart" aria-live="polite">장바구니가 비어 있어요</p>
+            <div class="progress-bar"></div>
+        </header>
+
+        <main>
+            <section class="village" id="village">
+                <svg class="village-hills" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 200V120Q160 20 340 90T680 80T1020 70T1340 90T1600 60V200Z" />
+                </svg>
+                <div class="street-menu" aria-label="집 바로 가기" role="group">
+                    <button class="street-btn" type="button" data-target="#stop-tree">트리 장식</button>
+                    <button class="street-btn" type="button" data-target="#stop-light">초와 조명</button>
+                    <button class="street-btn" type="button" data-target="#stop-table">겨울 식탁</button>
+                    <button class="street-btn" type="button" data-target="#stop-wool">담요와 양말</button>
+                </div>
+                <div class="street-scroller">
+                    <div class="street">
+                        <div class="village-intro">
+                            <h1 class="village-title">어느 집에<br>불을 켤까요?</h1>
+                            <p class="village-desc">골목을 따라 걸어 보세요. 집 앞에 닿으면 창문에 불이 켜지고, 그 집에서 고른 세 가지가 나옵니다.</p>
+                        </div>
+                        <section class="stop" id="stop-tree">
+                            <div class="house">
+                                <svg class="house-art house-tree" viewBox="0 0 200 240" aria-hidden="true">
+                                    <rect class="house-chimney" x="135" y="54" width="18" height="44" />
+                                    <rect class="house-snow" x="131" y="48" width="26" height="10" rx="5" />
+                                    <rect class="house-wall" x="30" y="110" width="140" height="130" />
+                                    <path class="house-snow" d="M100 46L188 112q-14.7 18 -29.3 0q-14.7 18 -29.3 0q-14.7 18 -29.3 0q-14.7 18 -29.3 0q-14.7 18 -29.3 0q-14.7 18 -29.3 0Z" />
+                                    <rect class="window" x="46" y="132" width="28" height="32" /><path class="window-bar" d="M60 132V164M46 148H74" />
+                                    <rect class="window" x="86" y="132" width="28" height="32" /><path class="window-bar" d="M100 132V164M86 148H114" />
+                                    <rect class="window" x="126" y="132" width="28" height="32" /><path class="window-bar" d="M140 132V164M126 148H154" />
+                                    <rect class="window" x="46" y="184" width="28" height="32" /><path class="window-bar" d="M60 184V216M46 200H74" />
+                                    <rect class="window" x="126" y="184" width="28" height="32" /><path class="window-bar" d="M140 184V216M126 200H154" />
+                                    <rect class="house-door" x="86" y="194" width="28" height="46" />
+                                </svg>
+                                <h2 class="house-name">트리 장식</h2>
+                            </div>
+                            <article class="product product-main">
+                                <img class="product-image" src="assets/s5_event03/ornament.svg" alt="유리 오너먼트 6개">
+                                <div class="product-info">
+                                    <h3 class="product-name">유리 오너먼트 6개</h3>
+                                    <p class="product-desc">입으로 불어 만들어 크기와 무늬가 조금씩 다릅니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">38,000원</p>
+                                        <button class="add-btn" type="button" data-name="유리 오너먼트 6개" data-price="38000" aria-label="유리 오너먼트 6개 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/topper.svg" alt="놋쇠 별 토퍼">
+                                <div class="product-info">
+                                    <h3 class="product-name">놋쇠 별 토퍼</h3>
+                                    <p class="product-desc">1.2m부터 2m 트리까지 꽂을 수 있습니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">24,000원</p>
+                                        <button class="add-btn" type="button" data-name="놋쇠 별 토퍼" data-price="24000" aria-label="놋쇠 별 토퍼 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/deer.svg" alt="나무 사슴">
+                                <div class="product-info">
+                                    <h3 class="product-name">나무 사슴</h3>
+                                    <p class="product-desc">물푸레나무를 깎아 만든 12cm 장식입니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">16,000원</p>
+                                        <button class="add-btn" type="button" data-name="나무 사슴" data-price="16000" aria-label="나무 사슴 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
+                        <section class="stop" id="stop-light">
+                            <div class="house">
+                                <svg class="house-art house-light" viewBox="0 0 200 240" aria-hidden="true">
+                                    <rect class="house-chimney" x="139" y="86" width="18" height="44" />
+                                    <rect class="house-snow" x="135" y="80" width="26" height="10" rx="5" />
+                                    <rect class="house-wall" x="22" y="142" width="156" height="98" />
+                                    <path class="house-snow" d="M100 78L196 144q-16.0 18 -32.0 0q-16.0 18 -32.0 0q-16.0 18 -32.0 0q-16.0 18 -32.0 0q-16.0 18 -32.0 0q-16.0 18 -32.0 0Z" />
+                                    <rect class="window" x="40" y="168" width="30" height="32" /><path class="window-bar" d="M55 168V200M40 184H70" />
+                                    <rect class="window" x="130" y="168" width="30" height="32" /><path class="window-bar" d="M145 168V200M130 184H160" />
+                                    <rect class="house-door" x="86" y="194" width="28" height="46" />
+                                </svg>
+                                <h2 class="house-name">초와 조명</h2>
+                            </div>
+                            <article class="product product-main">
+                                <img class="product-image" src="assets/s5_event03/candle.svg" alt="밀랍 기둥초 3개">
+                                <div class="product-info">
+                                    <h3 class="product-name">밀랍 기둥초 3개</h3>
+                                    <p class="product-desc">향료를 넣지 않았습니다. 큰 초는 40시간쯤 탑니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">29,000원</p>
+                                        <button class="add-btn" type="button" data-name="밀랍 기둥초 3개" data-price="29000" aria-label="밀랍 기둥초 3개 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/paperstar.svg" alt="종이 별 조명">
+                                <div class="product-info">
+                                    <h3 class="product-name">종이 별 조명</h3>
+                                    <p class="product-desc">지름 60cm, 접어서 보관합니다. 전구가 들어 있습니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">45,000원</p>
+                                        <button class="add-btn" type="button" data-name="종이 별 조명" data-price="45000" aria-label="종이 별 조명 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/holder.svg" alt="손잡이 촛대">
+                                <div class="product-info">
+                                    <h3 class="product-name">손잡이 촛대</h3>
+                                    <p class="product-desc">쓸수록 색이 깊어지는 통놋쇠입니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">52,000원</p>
+                                        <button class="add-btn" type="button" data-name="손잡이 촛대" data-price="52000" aria-label="손잡이 촛대 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
+                        <section class="stop" id="stop-table">
+                            <div class="house">
+                                <svg class="house-art house-table" viewBox="0 0 200 240" aria-hidden="true">
+                                    <rect class="house-chimney" x="132.5" y="70" width="18" height="44" />
+                                    <rect class="house-snow" x="128.5" y="64" width="26" height="10" rx="5" />
+                                    <rect class="house-wall" x="35" y="126" width="130" height="114" />
+                                    <path class="house-snow" d="M100 62L183 128q-13.8 18 -27.7 0q-13.8 18 -27.7 0q-13.8 18 -27.7 0q-13.8 18 -27.7 0q-13.8 18 -27.7 0q-13.8 18 -27.7 0Z" />
+                                    <rect class="window" x="50" y="150" width="28" height="32" /><path class="window-bar" d="M64 150V182M50 166H78" />
+                                    <rect class="window" x="86" y="150" width="28" height="32" /><path class="window-bar" d="M100 150V182M86 166H114" />
+                                    <rect class="window" x="122" y="150" width="28" height="32" /><path class="window-bar" d="M136 150V182M122 166H150" />
+                                    <rect class="window" x="50" y="196" width="28" height="28" /><path class="window-bar" d="M64 196V224M50 210H78" />
+                                    <rect class="house-door" x="112" y="194" width="28" height="46" />
+                                </svg>
+                                <h2 class="house-name">겨울 식탁</h2>
+                            </div>
+                            <article class="product product-main">
+                                <img class="product-image" src="assets/s5_event03/stollen.svg" alt="슈톨렌">
+                                <div class="product-info">
+                                    <h3 class="product-name">슈톨렌</h3>
+                                    <p class="product-desc">럼에 여섯 달 재운 과일을 넣었습니다. 3주 동안 조금씩 썰어 드세요.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">32,000원</p>
+                                        <button class="add-btn" type="button" data-name="슈톨렌" data-price="32000" aria-label="슈톨렌 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/mug.svg" alt="눈꽃 머그 2개">
+                                <div class="product-info">
+                                    <h3 class="product-name">눈꽃 머그 2개</h3>
+                                    <p class="product-desc">뱅쇼를 넉넉히 담는 350ml입니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">34,000원</p>
+                                        <button class="add-btn" type="button" data-name="눈꽃 머그 2개" data-price="34000" aria-label="눈꽃 머그 2개 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/plate.svg" alt="전나무 접시">
+                                <div class="product-info">
+                                    <h3 class="product-name">전나무 접시</h3>
+                                    <p class="product-desc">지름 24cm, 식기세척기에 넣어도 됩니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">28,000원</p>
+                                        <button class="add-btn" type="button" data-name="전나무 접시" data-price="28000" aria-label="전나무 접시 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
+                        <section class="stop" id="stop-wool">
+                            <div class="house">
+                                <svg class="house-art house-wool" viewBox="0 0 200 240" aria-hidden="true">
+                                    <rect class="house-chimney" x="137" y="38" width="18" height="44" />
+                                    <rect class="house-snow" x="133" y="32" width="26" height="10" rx="5" />
+                                    <rect class="house-wall" x="26" y="94" width="148" height="146" />
+                                    <path class="house-snow" d="M100 30L192 96q-15.3 18 -30.7 0q-15.3 18 -30.7 0q-15.3 18 -30.7 0q-15.3 18 -30.7 0q-15.3 18 -30.7 0q-15.3 18 -30.7 0Z" />
+                                    <rect class="window" x="42" y="116" width="28" height="32" /><path class="window-bar" d="M56 116V148M42 132H70" />
+                                    <rect class="window" x="86" y="116" width="28" height="32" /><path class="window-bar" d="M100 116V148M86 132H114" />
+                                    <rect class="window" x="130" y="116" width="28" height="32" /><path class="window-bar" d="M144 116V148M130 132H158" />
+                                    <rect class="window" x="42" y="168" width="28" height="32" /><path class="window-bar" d="M56 168V200M42 184H70" />
+                                    <rect class="window" x="86" y="168" width="28" height="32" /><path class="window-bar" d="M100 168V200M86 184H114" />
+                                    <rect class="house-door" x="130" y="194" width="28" height="46" />
+                                </svg>
+                                <h2 class="house-name">담요와 양말</h2>
+                            </div>
+                            <article class="product product-main">
+                                <img class="product-image" src="assets/s5_event03/blanket.svg" alt="울 체크 담요">
+                                <div class="product-info">
+                                    <h3 class="product-name">울 체크 담요</h3>
+                                    <p class="product-desc">양모 100%, 130×180cm. 둘이 덮어도 남습니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">98,000원</p>
+                                        <button class="add-btn" type="button" data-name="울 체크 담요" data-price="98000" aria-label="울 체크 담요 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/socks.svg" alt="두꺼운 울 양말">
+                                <div class="product-info">
+                                    <h3 class="product-name">두꺼운 울 양말</h3>
+                                    <p class="product-desc">실내화 없이 신을 만큼 도톰합니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">18,000원</p>
+                                        <button class="add-btn" type="button" data-name="두꺼운 울 양말" data-price="18000" aria-label="두꺼운 울 양말 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product product-side">
+                                <img class="product-image" src="assets/s5_event03/mittens.svg" alt="눈꽃 벙어리장갑">
+                                <div class="product-info">
+                                    <h3 class="product-name">눈꽃 벙어리장갑</h3>
+                                    <p class="product-desc">안쪽에 플리스를 덧댔고, 끈으로 이어져 있습니다.</p>
+                                    <div class="product-buy">
+                                        <p class="product-price">36,000원</p>
+                                        <button class="add-btn" type="button" data-name="눈꽃 벙어리장갑" data-price="36000" aria-label="눈꽃 벙어리장갑 담기">담기</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gift-section" id="gift">
+                <div class="gift-intro">
+                    <h2 class="section-title">고르기 어려우면 상자째로</h2>
+                    <p class="section-desc">잘 어울리는 것끼리 담고 리본까지 묶어 보냅니다. 12월 22일 화요일 오후 2시까지 주문하면 24일에 도착합니다.</p>
+                </div>
+                <ul class="gift-list">
+                <li class="gift gift-small">
+                    <img class="gift-image" src="assets/s5_event03/gift-small.svg" alt="">
+                    <h3 class="gift-name">작은 상자</h3>
+                    <p class="gift-desc">나무 사슴과 울 양말.<br>혼자 사는 친구에게 좋습니다.</p>
+                    <p class="gift-price">30,000원</p>
+                    <button class="add-btn add-btn-light" type="button" data-name="작은 상자" data-price="30000" aria-label="작은 상자 담기">담기</button>
+                </li>
+                <li class="gift gift-medium">
+                    <img class="gift-image" src="assets/s5_event03/gift-medium.svg" alt="">
+                    <h3 class="gift-name">중간 상자</h3>
+                    <p class="gift-desc">눈꽃 머그 2개와 슈톨렌.<br>초대받은 집에 좋습니다.</p>
+                    <p class="gift-price">60,000원</p>
+                    <button class="add-btn add-btn-light" type="button" data-name="중간 상자" data-price="60000" aria-label="중간 상자 담기">담기</button>
+                </li>
+                <li class="gift gift-large">
+                    <img class="gift-image" src="assets/s5_event03/gift-large.svg" alt="">
+                    <h3 class="gift-name">큰 상자</h3>
+                    <p class="gift-desc">울 체크 담요와 밀랍 기둥초.<br>부모님께 좋습니다.</p>
+                    <p class="gift-price">120,000원</p>
+                    <button class="add-btn add-btn-light" type="button" data-name="큰 상자" data-price="120000" aria-label="큰 상자 담기">담기</button>
+                </li>
+                </ul>
+            </section>
+
+            <section class="visit" id="visit">
+                <div class="visit-story">
+                    <h2 class="section-title">내년 겨울에도 꺼낼 물건만 둡니다</h2>
+                    <p class="section-desc">한 철 쓰고 버리는 장식은 들이지 않습니다. 고칠 수 있는지, 접어서 보관할 수 있는지, 누가 만들었는지 확인한 물건만 선반에 올립니다.</p>
+                </div>
+                <dl class="visit-info">
+                    <div class="visit-row">
+                        <dt>주소</dt>
+                        <dd>서울 종로구 눈마을길 24, 1층</dd>
+                    </div>
+                    <div class="visit-row">
+                        <dt>여는 시간</dt>
+                        <dd>화요일부터 일요일, 11시부터 20시까지</dd>
+                    </div>
+                    <div class="visit-row">
+                        <dt>12월 24일</dt>
+                        <dd>22시까지 열고, 뱅쇼를 한 잔씩 드립니다</dd>
+                    </div>
+                    <div class="visit-row">
+                        <dt>12월 25일</dt>
+                        <dd>쉽니다</dd>
+                    </div>
+                </dl>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p class="brand">눈마을 상점</p>
+            <p>© 2026 눈마을 상점</p>
+        </footer>
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="js/s5_event03.js"></script>
+</html>
