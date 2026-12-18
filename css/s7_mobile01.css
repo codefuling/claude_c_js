@@ -30,6 +30,18 @@ p {
     margin: 0;
 }
 
+/* display: flex를 준 요소도 hidden 속성으로 숨길 수 있게 합니다. */
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid #7FA0FF;
+    outline-offset: 2px;
+}
+
 /* 페이지: 모바일 폭으로 가운데 정렬 */
 .page {
     display: flex;
@@ -158,14 +170,57 @@ p {
 .hero {
     position: relative;
     display: flex;
+    flex: 1;
+    min-width: 0;
+    height: 210px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* 옆으로 넘기는 영역 (배너, 쇼핑 소식 공통) */
+.hero-track,
+.news-track {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.hero-track::-webkit-scrollbar,
+.news-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* 마우스로 끄는 동안에는 자석처럼 붙는 효과를 끕니다. */
+.hero-track.is-dragging,
+.news-track.is-dragging,
+.deal-list.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+}
+
+.hero-slide {
+    position: relative;
+    display: flex;
     flex-direction: column;
     gap: 6px;
-    flex: 1;
-    height: 210px;
+    flex: 0 0 100%;
     padding: 24px 22px;
-    border-radius: 16px;
     background-color: #EAF0FF;
     overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.hero-slide.is-gift {
+    background-color: #FFEDEE;
+}
+
+.hero-slide.is-light {
+    background-color: #FFF6DF;
 }
 
 .hero-badge {
@@ -195,7 +250,7 @@ p {
 
 .hero-note {
     margin-top: auto;
-    padding-right: 64px;
+    padding-right: 96px;
     font-size: 13px;
     color: #5B6170;
 }
@@ -207,16 +262,33 @@ p {
     opacity: 0.9;
 }
 
-.hero-page {
+.hero-control {
     position: absolute;
     right: 16px;
     bottom: 16px;
-    padding: 4px 10px;
-    border-radius: 12px;
+    display: flex;
+    gap: 4px;
+}
+
+.hero-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 14px;
     background-color: #3A4152;
     color: #FFFFFF;
     font-size: 11px;
     font-weight: 700;
+}
+
+.hero-toggle {
+    padding: 0;
+    font-size: 9px;
 }
 
 /* ---------- 쇼핑 소식 ---------- */
@@ -229,24 +301,45 @@ p {
 
 .dots {
     display: flex;
-    gap: 4px;
 }
 
+/* 점은 작지만 누르는 영역은 넓게 잡습니다. */
 .dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.dot::before {
+    content: "";
     width: 4px;
     height: 4px;
     border-radius: 2px;
     background-color: #C4C8D2;
+    transition: width 0.2s;
 }
 
-.dot.is-active {
+.dot.is-active::before {
     width: 14px;
     background-color: #191C24;
+}
+
+.news-track {
+    flex: none;
+    gap: 10px;
 }
 
 .news-card {
     display: flex;
     flex-direction: column;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     gap: 4px;
     padding: 16px;
     border: 1px solid #E3E6EE;
@@ -288,9 +381,16 @@ p {
     flex-direction: column;
     gap: 4px;
     padding: 22px 20px;
+    border: 0;
     border-radius: 14px;
     background-color: #2F54EB;
     color: #FFFFFF;
+    text-align: left;
+}
+
+.coupon.is-received {
+    background-color: #13205C;
+    cursor: default;
 }
 
 .coupon-sub {
@@ -441,6 +541,13 @@ p {
     color: #AFC0F5;
 }
 
+.story-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
 .story-lead {
     font-size: 13px;
     color: #D6E0FF;
@@ -522,13 +629,17 @@ p {
     padding: 32px 16px 28px;
 }
 
-.notice-head {
-    align-items: baseline;
-}
-
 .notice-more {
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: #5B6170;
+    font-size: 18px;
 }
 
 .notice-list {
@@ -539,6 +650,28 @@ p {
     padding: 0 0 0 16px;
     font-size: 13px;
     color: #3A4152;
+}
+
+.notice-title {
+    cursor: pointer;
+    list-style: none;
+}
+
+.notice-title::-webkit-details-marker {
+    display: none;
+}
+
+.notice-item[open] .notice-title {
+    font-weight: 700;
+    color: #2F54EB;
+}
+
+.notice-desc {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #F4F6FB;
+    line-height: 1.6;
 }
 
 /* ---------- 푸터 ---------- */
@@ -578,4 +711,147 @@ p {
 
 .footer-info {
     line-height: 1.6;
+}
+
+/* ---------- 아래에서 올라오는 창 (검색, 장바구니, 메뉴) ---------- */
+body:has(.sheet[open]) {
+    overflow: hidden;
+}
+
+.sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    margin: auto auto 0;
+    padding: 12px 16px 28px;
+    border: 0;
+    border-radius: 20px 20px 0 0;
+    color: #191C24;
+}
+
+.sheet[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: sheet-up 0.25s ease-out;
+}
+
+.sheet::backdrop {
+    background-color: rgba(19, 32, 92, 0.5);
+}
+
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+.sheet-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sheet-message {
+    font-size: 13px;
+    color: #5B6170;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid #EEF0F5;
+    color: #191C24;
+    font-size: 15px;
+}
+
+.search-input {
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #C4C8D2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEF0F5;
+}
+
+.cart-name {
+    font-size: 14px;
+}
+
+.cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #E3E6EE;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #191C24;
+    font-size: 16px;
+}
+
+.qty-btn:disabled {
+    color: #C4C8D2;
+    cursor: default;
+}
+
+.qty-remove {
+    height: 36px;
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: #5B6170;
+    font-size: 13px;
+}
+
+/* ---------- 안내 메시지 ---------- */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background-color: #191C24;
+    color: #FFFFFF;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sheet[open] {
+        animation: none;
+    }
+
+    .toast,
+    .dot::before {
+        transition: none;
+    }
 }
